@@ -201,23 +201,29 @@ function Storefront() {
       <header className="sticky top-0 z-40 border-b border-forest/10 bg-cream/95 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-8">
           <a href="#top" className="font-serif text-xl font-black tracking-[0.08em] md:text-2xl">萍日有光</a>
-          <nav className="hidden items-center gap-7 text-sm font-semibold md:flex">
+          <nav className="hidden items-center gap-7 text-sm font-semibold lg:flex" aria-label="主要導覽">
             <a href="#buy" className="hover:text-moss">立即選購</a>
             <a href="#more-products" className="hover:text-moss">更多蔬食選物</a>
             <a href="#group-buy" className="hover:text-moss">團購優惠</a>
             <a href="#details" className="hover:text-moss">商品資訊</a>
+            <Link to="/seaweed-guide" className="hover:text-moss">紅毛苔指南</Link>
             <Link to="/account" className="hover:text-moss">會員</Link>
           </nav>
-          <button
-            type="button"
-            onClick={() => setCartOpen(true)}
-            className="relative flex items-center gap-2 rounded-full bg-forest px-4 py-2.5 text-sm font-bold text-cream hover:bg-moss"
-            aria-label={`購物袋，共 ${cartCount} 件`}
-          >
-            <ShoppingBag className="size-4" />
-            <span>購物袋</span>
-            {cartCount > 0 && <span className="grid size-5 place-items-center rounded-full bg-sand text-xs text-forest">{cartCount}</span>}
-          </button>
+          <div className="flex items-center gap-3">
+            <nav className="lg:hidden" aria-label="行動版主要導覽">
+              <Link to="/seaweed-guide" className="text-sm font-bold text-moss">食用指南</Link>
+            </nav>
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              className="relative flex items-center gap-2 rounded-full bg-forest px-4 py-2.5 text-sm font-bold text-cream hover:bg-moss"
+              aria-label={`購物袋，共 ${cartCount} 件`}
+            >
+              <ShoppingBag className="size-4" />
+              <span>購物袋</span>
+              {cartCount > 0 && <span className="grid size-5 place-items-center rounded-full bg-sand text-xs text-forest">{cartCount}</span>}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -238,7 +244,7 @@ function Storefront() {
                 <a href="#buy" className="inline-flex items-center gap-2 rounded-xl bg-forest px-7 py-4 text-base font-black text-cream shadow-xl shadow-forest/20 hover:-translate-y-0.5 hover:bg-moss">
                   立即訂購 <ArrowRight className="size-5" />
                 </a>
-                <a href="#story" className="text-base font-bold text-moss hover:text-forest">認識紅毛苔</a>
+                <Link to="/seaweed-guide" className="text-base font-bold text-moss hover:text-forest">認識紅毛苔</Link>
               </div>
               <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold">
                 <span className="flex items-center gap-2"><Check className="size-4" /> 台灣製造</span>
@@ -475,15 +481,17 @@ function Storefront() {
             <div>
               <span className="rounded-full border border-cream/25 px-3 py-1 text-xs font-bold">喜歡自己料理的人</span>
               <h2 className="mt-5 font-serif text-4xl font-black">無調味紅毛苔原片</h2>
-              <p className="mt-4 max-w-xl leading-7 text-cream/70">沒有油鹽、沒有調味，也不是開封即食。帶回家後可用平底鍋最小火乾烘，酥脆後再拌少量油、鹽或醬油；也能撕開加入熱湯。</p>
+              <p className="mt-4 max-w-xl leading-7 text-cream/70">無調味原片需要料理，不是開封即食。可用平底鍋或烤箱餘溫分次烘至酥脆，也能撕開放入熱湯繼續加熱。</p>
               <div className="mt-6 flex items-end gap-3"><strong className="text-3xl text-sand">NT${RAW_SHEET.price.toLocaleString()}</strong><span className="text-cream/55">／{RAW_SHEET.grams}g</span></div>
               <button type="button" onClick={() => addItem({ key: RAW_SHEET.id, product: "raw", name: RAW_SHEET.name, grams: RAW_SHEET.grams, unitPrice: RAW_SHEET.price, quantity: 1 })} className="mt-7 inline-flex items-center gap-2 rounded-xl bg-sand px-6 py-3.5 font-black text-forest hover:-translate-y-0.5">
                 <ShoppingBag className="size-5" /> 加入購物袋
               </button>
-              <details className="mt-7 max-w-xl border-t border-cream/20 pt-5 text-sm text-cream/70">
-                <summary className="cursor-pointer font-bold text-cream">查看基本烘焙方式</summary>
-                <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7"><li>先用手撕開，平底鍋不放油。</li><li>以最小火持續輕翻，或用預熱後的餘溫拌炒。</li><li>烘到乾燥酥脆後關火，再加入少量油與鹽調味。</li><li>若用烤箱，可從 100–120°C、3 分鐘開始測試，每 30–60 秒查看一次。</li></ol>
-              </details>
+              <div className="mt-7 max-w-xl border-t border-cream/20 pt-5 text-sm text-cream/75">
+                <p className="leading-7">平底鍋以乾鍋、小火或預熱後餘溫輕翻；烤箱以預熱後餘溫分次短烘，攤薄並隨時觀察，不套用固定溫度或分鐘數。</p>
+                <Link to="/seaweed-guide" className="mt-4 inline-flex items-center gap-2 font-black text-sand hover:text-cream">
+                  查看完整知識與食用方式 <ArrowRight className="size-4" />
+                </Link>
+              </div>
             </div>
           </div>
         </section>
@@ -540,7 +548,7 @@ function Storefront() {
       <footer className="border-t border-cream/10 bg-[#102f20] px-5 py-10 text-cream">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div><p className="font-serif text-2xl font-black tracking-[0.08em]">萍日有光</p><p className="mt-2 text-sm text-cream/55">從紅毛苔出發的天然蔬食與日常選物。</p></div>
-          <div className="flex items-center gap-5 text-xs text-cream/50"><span>食品資訊以實際包裝為準</span><Link to="/account" className="hover:text-cream">會員中心</Link><Link to="/admin" className="hover:text-cream">訂單管理</Link></div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-xs text-cream/50"><span>食品資訊以實際包裝為準</span><Link to="/seaweed-guide" className="font-bold text-cream/75 hover:text-cream">紅毛苔知識與食用方式</Link><Link to="/account" className="hover:text-cream">會員中心</Link><Link to="/admin" className="hover:text-cream">訂單管理</Link></div>
         </div>
       </footer>
 

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountRouteImport } from './routes/account'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as SeaweedGuideRouteImport } from './routes/seaweed-guide'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,44 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SeaweedGuideRoute = SeaweedGuideRouteImport.update({
+  id: '/seaweed-guide',
+  path: '/seaweed-guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
   '/admin': typeof AdminRoute
+  '/seaweed-guide': typeof SeaweedGuideRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
   '/admin': typeof AdminRoute
+  '/seaweed-guide': typeof SeaweedGuideRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
   '/admin': typeof AdminRoute
+  '/seaweed-guide': typeof SeaweedGuideRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/account' | '/admin'
+  fullPaths: '/' | '/account' | '/admin' | '/seaweed-guide'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/account' | '/admin'
-  id: '__root__' | '/' | '/account' | '/admin'
+  to: '/' | '/account' | '/admin' | '/seaweed-guide'
+  id: '__root__' | '/' | '/account' | '/admin' | '/seaweed-guide'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountRoute: typeof AccountRoute
   AdminRoute: typeof AdminRoute
+  SeaweedGuideRoute: typeof SeaweedGuideRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/seaweed-guide': {
+      id: '/seaweed-guide'
+      path: '/seaweed-guide'
+      fullPath: '/seaweed-guide'
+      preLoaderRoute: typeof SeaweedGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountRoute: AccountRoute,
   AdminRoute: AdminRoute,
+  SeaweedGuideRoute: SeaweedGuideRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
