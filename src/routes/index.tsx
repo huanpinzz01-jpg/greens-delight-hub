@@ -530,14 +530,22 @@ function Storefront() {
                     <FormField label="收件人姓名 *"><input required autoComplete="name" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} /></FormField>
                     <FormField label="手機號碼 *"><input required inputMode="tel" autoComplete="tel" value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} /></FormField>
                     <FormField label="Email（選填）" wide><input type="email" autoComplete="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} /></FormField>
-                    <FormField label="配送方式 *" wide><select value={form.delivery} onChange={(event) => setForm({ ...form, delivery: event.target.value })}><option>宅配</option><option>超商取貨（客服確認門市）</option></select></FormField>
-                    <FormField label="收件地址 *" wide><input required autoComplete="street-address" value={form.address} onChange={(event) => setForm({ ...form, address: event.target.value })} /></FormField>
+                    <FormField label="配送方式 *" wide><select value={form.delivery} onChange={(event) => setForm({ ...form, delivery: event.target.value })}><option>宅配</option><option>超商取貨（請於下方填寫門市）</option></select></FormField>
+                    <FormField label={form.delivery.startsWith("超商取貨") ? "超商門市名稱與店號 *" : "收件地址 *"} wide>
+  <input
+    required
+    autoComplete={form.delivery.startsWith("超商取貨") ? "organization" : "street-address"}
+    placeholder={form.delivery.startsWith("超商取貨") ? "例如：7-11 崇德門市 / 店號 123456" : "請填寫完整收件地址"}
+    value={form.address}
+    onChange={(event) => setForm({ ...form, address: event.target.value })}
+  />
+</FormField>
                     <FormField label="訂單備註（選填）" wide><textarea rows={3} value={form.note} onChange={(event) => setForm({ ...form, note: event.target.value })} /></FormField>
                   </div>
                   <label className="mt-5 flex items-start gap-3 text-sm leading-6 text-forest/60"><input required type="checkbox" className="mt-1 size-4 accent-[#173f2a]" /><span>我已確認商品、口味與重量，並同意為處理訂單使用上述聯絡資料。</span></label>
                   {submitError && <p role="alert" className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{submitError}</p>}
                   <button disabled={!cart.length || submitting} className="mt-6 w-full rounded-xl bg-forest px-6 py-4 font-black text-cream shadow-lg hover:bg-moss disabled:cursor-not-allowed disabled:opacity-40">{submitting ? "訂單送出中…" : `送出訂單・NT$${total.toLocaleString()}`}</button>
-                  <p className="mt-3 text-center text-xs text-forest/45">送出後不會立即扣款，付款與運費由客服確認。</p>
+                  <p className="mt-3 text-center text-xs text-forest/45">訂單將於每日 18:00 後依序確認；確認款項後，統一於每週一、週四出貨。送出訂單後不會立即扣款，付款方式與運費將由客服另行確認。。</p>
                 </form>
               </div>
             )}
