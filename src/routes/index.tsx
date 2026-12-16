@@ -519,7 +519,7 @@ function Storefront() {
     完成匯款後，請回傳訂單編號、匯款帳號末五碼及匯款金額，以便核對。
     完整匯款帳號由客服另行提供。
   </p>
-</div></p>
+</div>
                 <button type="button" onClick={() => setSubmittedOrder(null)} className="mt-7 rounded-xl bg-forest px-6 py-3 font-bold text-cream">繼續選購</button>
               </div>
             ) : (
