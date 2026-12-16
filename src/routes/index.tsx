@@ -504,7 +504,22 @@ function Storefront() {
                 <CheckCircle2 className="mx-auto size-14 text-moss" />
                 <h3 className="mt-5 font-serif text-3xl font-black">訂單已送出</h3>
                 <p className="mt-3 text-forest/65">訂單編號：<b className="text-forest">{submittedOrder}</b></p>
-                <p className="mx-auto mt-3 max-w-lg leading-7 text-forest/60">我們會依您留下的聯絡資料確認配送、運費與付款方式。此頁目前不會直接扣款。</p>
+                <div className="mx-auto mt-3 max-w-lg text-left text-sm leading-7 text-forest/70">
+  <p>訂單送出後，客服將確認商品金額、運費及完整匯款帳號。</p>
+
+  <div className="mt-4 rounded-xl border border-forest/10 bg-cream p-4">
+    <p className="font-bold text-forest">付款方式：銀行轉帳</p>
+    <p className="mt-2">銀行：中國信託商業銀行</p>
+    <p>分行：西屯分行</p>
+    <p>銀行代碼：822</p>
+    <p>戶名：黃冠萍</p>
+  </div>
+
+  <p className="mt-4">
+    完成匯款後，請回傳訂單編號、匯款帳號末五碼及匯款金額，以便核對。
+    完整匯款帳號由客服另行提供。
+  </p>
+</div></p>
                 <button type="button" onClick={() => setSubmittedOrder(null)} className="mt-7 rounded-xl bg-forest px-6 py-3 font-bold text-cream">繼續選購</button>
               </div>
             ) : (
