@@ -14,7 +14,64 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      orders: {
+        Row: {
+          address: string
+          created_at: string
+          customer_name: string
+          delivery_method: string
+          discount_amount: number
+          discount_rate: number
+          email: string | null
+          id: string
+          items: NonNullable<Json>
+          note: string | null
+          order_number: string
+          phone: string
+          shipping_fee: number | null
+          status: string
+          subtotal: number
+          total: number
+        }
+        ComputedFields: never
+        Insert: {
+          address: string
+          created_at?: string
+          customer_name: string
+          delivery_method?: string
+          discount_amount?: number
+          discount_rate?: number
+          email?: string | null
+          id?: string
+          items: NonNullable<Json>
+          note?: string | null
+          order_number: string
+          phone: string
+          shipping_fee?: number | null
+          status?: string
+          subtotal: number
+          total: number
+        }
+        Update: {
+          address?: string
+          created_at?: string
+          customer_name?: string
+          delivery_method?: string
+          discount_amount?: number
+          discount_rate?: number
+          email?: string | null
+          id?: string
+          items?: NonNullable<Json>
+          note?: string | null
+          order_number?: string
+          phone?: string
+          shipping_fee?: number | null
+          status?: string
+          subtotal?: number
+          total?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
