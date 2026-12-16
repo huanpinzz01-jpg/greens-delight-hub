@@ -507,18 +507,18 @@ function Storefront() {
                 <div className="mx-auto mt-3 max-w-lg text-left text-sm leading-7 text-forest/70">
   <p>訂單送出後，客服將確認商品金額、運費及完整匯款帳號。</p>
 
-  <div className="mt-4 rounded-xl border border-forest/10 bg-cream p-4">
-    <p className="font-bold text-forest">付款方式：銀行轉帳</p>
-    <p className="mt-2">銀行：中國信託商業銀行</p>
-    <p>分行：西屯分行</p>
-    <p>銀行代碼：822</p>
-    <p>戶名：黃冠萍</p>
-  </div>
+  <p className="font-bold text-forest">本網站唯一收款帳戶</p>
+<p className="mt-2">付款方式：銀行轉帳</p>
+<p>銀行：合作金庫商業銀行</p>
+<p>分行：軍功分行</p>
+<p>銀行代碼：006</p>
+<p>帳號：1656988012803</p>
+<p>戶名：黃冠萍</p>
 
-  <p className="mt-4">
-    完成匯款後，請回傳訂單編號、匯款帳號末五碼及匯款金額，以便核對。
-    完整匯款帳號由客服另行提供。
-  </p>
+<p className="mt-3 text-sm text-forest/70">
+  匯款前請確認收款戶名為「黃冠萍」，請勿匯款至其他帳戶。
+  完成匯款後，請回傳訂單編號、匯款帳號末五碼及匯款金額，以便核對。
+</p>
 </div>
                 <button type="button" onClick={() => setSubmittedOrder(null)} className="mt-7 rounded-xl bg-forest px-6 py-3 font-bold text-cream">繼續選購</button>
               </div>
