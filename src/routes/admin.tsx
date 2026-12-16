@@ -32,6 +32,9 @@ function AdminPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
+  const [resetMode, setResetMode] = useState(false);
+const [newPassword, setNewPassword] = useState("");
+const [resetMessage, setResetMessage] = useState("");
 
   async function loadOrders() {
     type OrderRow = {
@@ -78,8 +81,39 @@ function AdminPage() {
       if (isAdmin) await loadOrders();
       setLoading(false);
     });
-    return () => { active = false; };
+    const { data: authListener } = supabase.auth.onAuthStateChange((event) => {
+  if (event === "PASSWORD_RECOVERY") {
+    setResetMode(true);
+  }
+});
+
+return () => {
+  active = false;
+  authListener.subscription.unsubscribe();
+};
   }, []);
+
+  async function handlePasswordReset(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  setLoading(true);
+  setAuthError("");
+  setResetMessage("");
+
+  const { error } = await supabase.auth.updateUser({
+    password: newPassword,
+  });
+
+  if (error) {
+    setAuthError("密碼更新失敗，請重新取得密碼重設信。");
+  } else {
+    setResetMessage("密碼已更新，請重新登入。");
+    setResetMode(false);
+    setNewPassword("");
+    await supabase.auth.signOut();
+  }
+
+  setLoading(false);
+}
 
   async function handleLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
